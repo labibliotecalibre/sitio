@@ -115,19 +115,26 @@ import { sitio } from '../data/sitio.js';
   .evento a:focus-visible { outline-color: var(--rojo); }
   .marca { width: 64px; height: 64px; flex: none; }
 
+  /* Escritorio: texto a la izquierda y foto entera a la derecha, todo agrupado y centrado
+     en la pantalla, con un ancho máximo para que en monitores grandes no se desarme. */
   @media (min-width: 60rem) {
     .evento {
       min-height: 100vh;
       min-height: 100svh;
-      grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
-      grid-template-rows: auto 1fr;
+      max-width: 92rem;
+      margin-inline: auto;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      grid-template-rows: auto auto;
       grid-template-areas: 'cabeza foto' 'datos foto';
-      column-gap: 3.5rem;
-      padding: 3.5rem;
+      align-content: center;
+      column-gap: clamp(2.5rem, 4vw, 4.5rem);
+      padding: 3rem clamp(2rem, 4vw, 4rem);
     }
-    .evento__cabeza { padding: 0.5rem 0 0; }
-    .evento__datos { padding: 2.5rem 0 0.5rem; align-self: end; }
-    .evento__foto { align-self: center; }
+    .evento__cabeza { padding: 0; align-self: end; }
+    .evento__datos { padding: 2.5rem 0 0; align-self: start; }
+    .evento__foto { align-self: center; display: flex; justify-content: flex-end; }
+    .evento__foto img { width: auto; max-width: 100%; height: auto; max-height: calc(100svh - 6rem); }
+    .titulo { font-size: clamp(3.25rem, 5.6vw, 6.25rem); white-space: nowrap; }
     .fechas { max-width: 20ch; }
   }
 </style>
