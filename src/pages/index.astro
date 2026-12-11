@@ -1,8 +1,31 @@
 ---
 import Base from '../layouts/Base.astro';
 import Portadilla from '../components/Portadilla.astro';
+import Evento from '../components/Evento.astro';
 import { sitio } from '../data/sitio.js';
+import { evento } from '../data/evento.js';
+
+const resumen = `${evento.lugar}, ${evento.fechas.toLowerCase()}, ${evento.horario.replace(/\.$/, '')}.`;
 ---
-<Base>
-  <Portadilla titulo={sitio.titulo} />
+<Base
+  modo="evento"
+  colorTema="#ffffff"
+  titulo={`${evento.titulo} en el ${evento.lugar} · ${sitio.nombre}`}
+  descripcion={`${evento.rotulo}: ${evento.lema.toLowerCase()} ${resumen}`}
+  tituloSocial={`${evento.titulo} en el ${evento.lugar}`}
+  imagenSocial="/og-casita.jpg"
+  altSocial={`${evento.titulo}: ${resumen}`}
+>
+  <div id="evento"><Evento /></div>
+  <div id="portada" hidden><Portadilla titulo={sitio.titulo} /></div>
+
+  <script is:inline define:vars={{ fin: evento.fin }}>
+    // Terminada la actividad, la portada vuelve a «Nos encontramos leyendo» aunque no se haya republicado.
+    if (Date.now() > Date.parse(fin)) {
+      document.getElementById('evento').hidden = true;
+      document.getElementById('portada').hidden = false;
+      document.documentElement.removeAttribute('data-modo');
+      document.querySelector('meta[name="theme-color"]').content = '#c9dfee';
+    }
+  </script>
 </Base>

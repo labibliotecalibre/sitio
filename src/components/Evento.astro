@@ -1,0 +1,128 @@
+---
+// La portada como afiche de la actividad. Sigue el afiche impreso: rótulo, título,
+// firma, foto, lema y, abajo, lugar, fechas y horario.
+import '@fontsource/eb-garamond/latin-400-italic.css';
+import '@fontsource/roboto/latin-500.css';
+import { Image } from 'astro:assets';
+import foto from '../assets/casita-cclm.jpg';
+import logo from '../assets/logo-bl.png';
+import { evento } from '../data/evento.js';
+import { sitio } from '../data/sitio.js';
+---
+<main class="evento">
+  <header class="evento__cabeza">
+    <p class="rotulo">{evento.rotulo}</p>
+    <h1 class="titulo">{evento.titulo}</h1>
+    <p class="firma">{evento.firma}</p>
+  </header>
+
+  <figure class="evento__foto">
+    <Image
+      src={foto}
+      alt="Una niña y dos jóvenes revisan los estantes de la Casita de Libros, llenos de novelas."
+      widths={[480, 800, 1200, 1821]}
+      sizes="(min-width: 60rem) 55vw, 100vw"
+      loading="eager"
+      fetchpriority="high"
+    />
+  </figure>
+
+  <div class="evento__datos">
+    <p class="lema">{evento.lema}</p>
+    <hr class="filete" />
+    <p class="lugar">{evento.lugar}</p>
+    <p class="fechas">{evento.fechas}</p>
+    <p class="horario">{evento.horario}</p>
+    <div class="pie">
+      <ul class="enlaces">
+        <li><a href={evento.mapa}>Cómo llegar</a></li>
+        <li><a href={sitio.instagram.url} aria-label={`@${sitio.instagram.usuario} en Instagram`}>@{sitio.instagram.usuario}</a></li>
+      </ul>
+      <Image src={logo} alt={sitio.nombre} width={64} height={64} densities={[1, 2, 3]} class="marca" />
+    </div>
+  </div>
+</main>
+
+<style>
+  .evento {
+    --rojo: #f1461c;
+    --rojo-texto: #d23a12; /* el rojo de la paleta, un punto más oscuro para texto chico */
+    --noche: #0c0b28;
+    --azul: #3f5178;
+    --rosa: #f2d0d2;
+    display: grid;
+    grid-template-areas: 'cabeza' 'foto' 'datos';
+    background: #ffffff;
+    color: var(--azul);
+  }
+
+  .evento__cabeza { grid-area: cabeza; padding: 2.5rem 1.25rem 1.75rem; }
+  .evento__foto { grid-area: foto; margin: 0; }
+  .evento__foto img { width: 100%; height: auto; }
+  .evento__datos { grid-area: datos; padding: 1.75rem 1.25rem 2.25rem; }
+
+  .rotulo, .firma, .lugar {
+    text-transform: uppercase;
+    font-family: 'Roboto', system-ui, sans-serif;
+  }
+  .rotulo { font-weight: 500; font-size: 0.9rem; letter-spacing: 0.16em; color: var(--azul); }
+  .titulo {
+    margin: 0.35rem 0 0.6rem;
+    font-family: 'EB Garamond', 'Garamond', 'Times New Roman', serif;
+    font-weight: 400;
+    font-size: clamp(3rem, 12.4vw, 7.25rem);
+    line-height: 0.98;
+    letter-spacing: -0.01em;
+    color: var(--rojo);
+  }
+  .firma { font-weight: 400; font-size: 0.92rem; letter-spacing: 0.3em; color: var(--noche); }
+
+  .lema {
+    font-family: 'EB Garamond', 'Garamond', 'Times New Roman', serif;
+    font-style: italic;
+    font-size: clamp(1.5rem, 5.6vw, 2.15rem);
+    line-height: 1.22;
+    color: var(--noche);
+    max-width: 24ch;
+  }
+  .filete { border: 0; height: 1px; background: var(--rosa); margin: 1.6rem 0 1.4rem; }
+  .lugar { font-weight: 500; font-size: 0.95rem; letter-spacing: 0.14em; color: var(--rojo-texto); }
+  .fechas {
+    margin-top: 0.5rem;
+    font-weight: 500;
+    font-size: clamp(1.6rem, 6.4vw, 2.35rem);
+    line-height: 1.15;
+    color: var(--noche);
+    max-width: 16ch;
+  }
+  .horario { margin-top: 0.45rem; font-size: 1.15rem; color: var(--azul); }
+
+  .pie {
+    margin-top: 2rem;
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem;
+  }
+  .enlaces {
+    list-style: none; margin: 0; padding: 0;
+    display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem;
+    font-weight: 400; font-size: 0.98rem;
+  }
+  .evento a { color: var(--azul); }
+  .evento a:focus-visible { outline-color: var(--rojo); }
+  .marca { width: 64px; height: 64px; flex: none; }
+
+  @media (min-width: 60rem) {
+    .evento {
+      min-height: 100vh;
+      min-height: 100svh;
+      grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+      grid-template-rows: auto 1fr;
+      grid-template-areas: 'cabeza foto' 'datos foto';
+      column-gap: 3.5rem;
+      padding: 3.5rem;
+    }
+    .evento__cabeza { padding: 0.5rem 0 0; }
+    .evento__datos { padding: 2.5rem 0 0.5rem; align-self: end; }
+    .evento__foto { align-self: center; }
+    .fechas { max-width: 20ch; }
+  }
+</style>
