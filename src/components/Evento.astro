@@ -38,7 +38,10 @@ import { sitio } from '../data/sitio.js';
         <li><a href={evento.mapa}>Cómo llegar</a></li>
         <li><a href={sitio.instagram.url} aria-label={`@${sitio.instagram.usuario} en Instagram`}>@{sitio.instagram.usuario}</a></li>
       </ul>
-      <Image src={logo} alt={sitio.nombre} width={64} height={64} densities={[1, 2, 3]} class="marca" />
+      <div class="marcas">
+        <img src="/img/cclm.svg" alt="Centro Cultural La Moneda" width="96" height="64" class="marca marca--cclm" />
+        <Image src={logo} alt={sitio.nombre} width={64} height={64} densities={[1, 2, 3]} class="marca" />
+      </div>
     </div>
   </div>
 </main>
@@ -99,8 +102,10 @@ import { sitio } from '../data/sitio.js';
 
   .pie {
     margin-top: 2rem;
-    display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem;
+    display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.25rem 1.5rem;
   }
+  .marcas { display: flex; align-items: flex-end; gap: 1.1rem; margin-left: auto; }
+  .marca.marca--cclm { width: 96px; height: 64px; }
   .enlaces {
     list-style: none; margin: 0; padding: 0;
     display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem;
